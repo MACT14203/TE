@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1020" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Contactos • EE & TASK</title>
+
+  <!-- Manifest + íconos -->
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="https://i.imgur.com/zD79OI7.png" />
+  <link rel="icon" href="https://i.imgur.com/zD79OI7.png" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app"></div>
+
+  <!-- Dataset inicial con tus ejemplos -->
+  <script>
+  window.__CONTACTS__ = [
+    {
+      "fecha": "8/10/2025",
+      "bloque": "TASK",
+      "nombre": "Miguel A. Cruz",
+      "salon": "Oficina TASK",
+      "email": "miguel.cruz@mayaguezacademy.com",
+      "estudiantes": "Apoyo a módulos y coordinación"
+    },
+    {
+      "fecha": "8/10/2025",
+      "bloque": "Educación Especial",
+      "nombre": "Javier Nieves",
+      "salon": "M-3",
+      "email": "javier.nieves@mayaguezacademy.com",
+      "estudiantes": "Apoya inclusión"
+    }
+  ];
+  </script>
+
+  <script src="./app.js" defer></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function() {
+        navigator.serviceWorker.register('./service-worker.js', { scope: './' })
+          .catch(function(err){ console.warn('SW no se registró:', err); });
+      });
+    }
+  </script>
+</body>
+</html>
